@@ -80,7 +80,6 @@ screenshots/
 screen.png
 
 # 子模块和外部依赖
-frontend/
 mcp-streamable-http-typescript-server/
 
 # 其他
