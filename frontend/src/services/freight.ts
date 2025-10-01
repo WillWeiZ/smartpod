@@ -70,8 +70,8 @@ export class FreightCalculationService {
   static calculateSegmentedFreight(
     records: CheckRecord[],
     config: FreightConfig
-  ): FreightCalculation[] {
-    const calculations: FreightCalculation[] = [];
+  ): Omit<FreightCalculation, 'id' | 'created_at'>[] {
+    const calculations: Omit<FreightCalculation, 'id' | 'created_at'>[] = [];
 
     // 确保记录按时间排序
     const sortedRecords = [...records].sort((a, b) => {
