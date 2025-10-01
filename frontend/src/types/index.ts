@@ -55,7 +55,7 @@ export interface FreightConfig {
 
 export interface FreightCalculation {
   id: number;
-  check_record_id: number;
+  check_record_id: number | null;  // 允许为null，因为可能不关联具体打卡记录
   driver_id: string;
   calculation_date: string;
   segment_order?: number;

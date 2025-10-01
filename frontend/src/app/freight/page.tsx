@@ -196,7 +196,7 @@ export default function FreightConfigPage() {
                     </div>
 
                     <div className="text-xs text-muted-foreground">
-                      最后更新: {new Date(activeConfig.updated_at).toLocaleString('zh-CN')}
+                      最后更新: {activeConfig.updated_at ? new Date(activeConfig.updated_at).toLocaleString('zh-CN') : '未知'}
                     </div>
                   </div>
                 ) : (

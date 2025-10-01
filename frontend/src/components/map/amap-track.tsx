@@ -231,7 +231,8 @@ export function AmapTrack({ points, driverName, date, onPointClick }: AmapTrackP
       return new Promise<LngLatTuple[]>((resolve) => {
         const service = drivingRef.current!;
         try {
-          service.clear?.();
+          // 使用 any 类型断言,因为高德地图类型定义不完整
+          (service as any).clear?.();
         } catch (clearError) {
           console.warn('清理驾车实例时出错:', clearError);
         }
@@ -262,7 +263,8 @@ export function AmapTrack({ points, driverName, date, onPointClick }: AmapTrackP
         const path = validPoints.map(toLngLatInstance);
 
         try {
-          (service.search as (path: AMapLngLat[], cb: typeof handler) => void)(path, handler);
+          // 使用 any 类型断言避免类型检查,因为高德地图类型定义不完整
+          (service.search as any)(path, handler);
         } catch (routeError) {
           console.warn('驾车路径规划失败:', routeError);
           resolve(fallback);

@@ -185,10 +185,11 @@ export async function getAmapRoute(points: TrackPoint[], apiKey: string): Promis
         throw new Error(`高德API返回错误: ${data.info || data.infocode || '未知错误'}`);
       }
     } catch (error) {
+      const err = error as Error;
       console.error(`❌ 获取路径失败 ${start.name || start.id} -> ${end.name || end.id}:`, {
-        error: error.message,
-        errorType: error.constructor.name,
-        stack: error.stack,
+        error: err.message,
+        errorType: err.constructor.name,
+        stack: err.stack,
         fromPoint: `${start.longitude},${start.latitude}`,
         toPoint: `${end.longitude},${end.latitude}`
       });
@@ -207,7 +208,7 @@ export async function getAmapRoute(points: TrackPoint[], apiKey: string): Promis
         coordinates_gcj02,
         distance: 0,
         duration: 0,
-        instruction: `直线连接 (API错误: ${error.message})`
+        instruction: `直线连接 (API错误: ${err.message})`
       });
     }
 
