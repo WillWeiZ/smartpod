@@ -633,16 +633,9 @@ export default function Home() {
                   }}
                 />
                 <Bar
-                  dataKey="fuelCost"
-                  stackId="a"
-                  fill="#047857"
-                  name="油费"
-                  hide={hiddenDataKeys.has('fuelCost')}
-                />
-                <Bar
                   dataKey="driverWage"
                   stackId="a"
-                  fill="#059669"
+                  fill="#3b82f6"
                   name="司机工资"
                   hide={hiddenDataKeys.has('driverWage')}
                 />
@@ -654,9 +647,16 @@ export default function Home() {
                   hide={hiddenDataKeys.has('baseFee')}
                 />
                 <Bar
+                  dataKey="fuelCost"
+                  stackId="a"
+                  fill="#f59e0b"
+                  name="油费"
+                  hide={hiddenDataKeys.has('fuelCost')}
+                />
+                <Bar
                   dataKey="tollFee"
                   stackId="a"
-                  fill="#6ee7b7"
+                  fill="#8b5cf6"
                   name="过路费"
                   hide={hiddenDataKeys.has('tollFee')}
                 />
